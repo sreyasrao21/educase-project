@@ -1,0 +1,118 @@
+.mobile-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  padding: 20px;
+}
+
+.mobile-screen {
+  position: relative;
+  height: 90vh;
+  max-height: 844px;
+  aspect-ratio: 9 / 19.5;
+  background-color: var(--app-bg);
+  border-radius: 40px;
+  box-shadow: 0 25px 60px -16px rgba(0, 0, 0, 0.3);
+  border: 8px solid #1D2229;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.mobile-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 24px;
+  background-color: #1D2229;
+  border-radius: 0 0 16px 16px;
+  z-index: 20;
+}
+
+.mobile-notch::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background-color: #2D3035;
+  border-radius: 50%;
+  border: 1.5px solid #3D4045;
+}
+
+.mobile-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 28px 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-dark);
+  background-color: transparent;
+  user-select: none;
+  z-index: 10;
+  height: 32px;
+}
+
+.mobile-status-bar .icons {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.mobile-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Hide scrollbars inside the mobile viewport */
+.mobile-content::-webkit-scrollbar {
+  display: none;
+}
+.mobile-content {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Page content fade-in transition */
+.mobile-content > * {
+  animation: pageEnter 0.35s ease forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* On screens smaller than 450px, make it run full-screen without borders */
+@media (max-width: 450px) {
+  .mobile-wrapper {
+    padding: 0;
+  }
+  .mobile-screen {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+    aspect-ratio: auto; /* Reset aspect ratio for full-screen mobile */
+  }
+  .mobile-status-bar {
+    padding: 14px 20px 6px;
+  }
+}

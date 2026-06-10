@@ -1,0 +1,42 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 24px 24px;
+  background-color: var(--app-bg);
+}
+
+.login-header {
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.login-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: var(--text-gray);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.login-fields {
+  flex: 1;
+}
+
+.login-btn {
+  margin-top: auto;
+}

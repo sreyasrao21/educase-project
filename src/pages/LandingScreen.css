@@ -1,0 +1,185 @@
+.landing-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px 24px 24px;
+  background-color: var(--app-bg);
+}
+
+.landing-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  padding: 8px 0;
+}
+
+.character-svg {
+  width: 60%;
+  max-width: 180px;
+  height: auto;
+  filter: drop-shadow(0 8px 32px rgba(108, 37, 233, 0.12));
+}
+
+.landing-header {
+  margin-bottom: 20px;
+  text-align: left;
+  padding: 0 2px;
+}
+
+.landing-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.landing-subtitle {
+  font-size: 14.5px;
+  color: var(--text-gray);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.landing-actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-medium);
+  margin: 14px 0 10px;
+}
+
+.login-prompt {
+  font-size: 13px;
+  color: var(--text-gray);
+  text-align: center;
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+
+/* ── Transition Overlay ── */
+.transition-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--app-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: overlayFadeIn 0.3s ease forwards;
+  overflow: hidden;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.overlay-character {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.overlay-svg {
+  width: 180px;
+  height: auto;
+  animation: charEnter 0.5s ease forwards;
+}
+
+@keyframes charEnter {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.throw-arm {
+  transform-origin: 138px 125px;
+  animation: armThrow 0.5s ease forwards;
+}
+
+@keyframes armThrow {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(-20deg); }
+}
+
+/* ── Flying Coin (thrown by character) ── */
+.flying-coin {
+  position: absolute;
+  top: 60px;
+  right: -10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #FFF;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(255, 165, 0, 0.5);
+  z-index: 3;
+  animation: coinThrow 0.8s ease forwards;
+}
+
+@keyframes coinThrow {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  60%  { transform: translate(40px, -110px) scale(1.2); opacity: 1; }
+  100% { transform: translate(-20px, -180px) scale(0.4); opacity: 0; }
+}
+
+/* ── Coin Burst Container ── */
+.coin-burst-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.burst-coin {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #FFF;
+  font-size: calc(var(--size) * 0.45);
+  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(255, 165, 0, 0.4);
+  opacity: 0;
+  animation: coinBurst 1s ease forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes coinBurst {
+  0% {
+    transform: translate(0, 0) scale(0.2);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(1);
+    opacity: 0;
+  }
+}
+
+
+
